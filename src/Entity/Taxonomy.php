@@ -105,11 +105,11 @@ class Taxonomy
      * Constructor for the Taxonomy entity
      *
      * @param string $name
-     * @param TaxonomyType|null $type
+     * @param TaxonomyType|string|null $type
      * @param string|null $common
      * @param Taxonomy|null $parent
      */
-    public function __construct(string $name = '', ?TaxonomyType $type = null, ?string $common = null, ?Taxonomy $parent = null)
+    public function __construct(string $name = '', TaxonomyType|string|null $type = null, ?string $common = null, ?Taxonomy $parent = null)
     {
         $this->name = $name;
         $this->type = is_string($type) ? TaxonomyType::fromValue($type) : $type;
